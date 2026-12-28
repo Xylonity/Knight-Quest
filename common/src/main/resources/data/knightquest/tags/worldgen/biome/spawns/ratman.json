@@ -4,6 +4,6 @@
     "minecraft:desert",
     "minecraft:dripstone_caves",
     "minecraft:lush_caves",
-    "minecraft:jungle"
+    "#minecraft:is_jungle"
   ]
 }

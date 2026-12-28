@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft:jungle",
+    "#minecraft:is_jungle",
     "minecraft:nether_wastes"
   ]
 }

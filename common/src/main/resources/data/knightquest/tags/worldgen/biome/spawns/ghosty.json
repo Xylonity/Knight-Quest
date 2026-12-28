@@ -3,8 +3,8 @@
   "values": [
     "minecraft:forest",
     "minecraft:dark_forest",
-    "minecraft:taiga",
+    "#minecraft:is_taiga",
     "minecraft:lush_caves",
-    "minecraft:badlands"
+    "#minecraft:is_badlands"
   ]
 }

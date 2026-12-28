@@ -6,6 +6,7 @@ import dev.xylonity.knightquest.common.item.weapons.KhopeshWeapon;
 import dev.xylonity.knightquest.common.item.weapons.UchigatanaWeapon;
 import dev.xylonity.knightquest.common.material.KQArmorMaterials;
 import dev.xylonity.knightquest.config.KnightQuestConfig;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -33,7 +34,7 @@ public abstract class PlayerEntityMixin {
                 if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.BLAZESET)) {
                     RandomSource random = player.level().getRandom();
                     if (source.getEntity() != null && random.nextFloat() < KnightQuestConfig.BLAZE_FIRE_CHANCE)
-                        source.getEntity().setSecondsOnFire(random.nextIntBetweenInclusive(KnightQuestConfig.BLAZE_FIRE_DURATION_MIN, KnightQuestConfig.BLAZE_FIRE_DURATION_MAX));
+                        source.getEntity().setSecondsOnFire(Mth.nextInt(random, KnightQuestConfig.BLAZE_FIRE_DURATION_MIN, KnightQuestConfig.BLAZE_FIRE_DURATION_MAX));
                 }
 
             // Khopesh

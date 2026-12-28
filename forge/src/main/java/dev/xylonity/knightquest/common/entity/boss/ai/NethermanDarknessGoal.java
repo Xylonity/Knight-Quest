@@ -8,6 +8,7 @@ import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -126,7 +127,7 @@ public class NethermanDarknessGoal extends Goal {
                             }
                         }
 
-                        player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, this.netherman.getRandom().nextInt(KnightQuestConfig.DARKNESS_ATTACK_MIN_TIME, KnightQuestConfig.DARKNESS_ATTACK_MAX_TIME) * 20, 0, false, false));
+                        player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, Mth.nextInt(this.netherman.getRandom(), KnightQuestConfig.DARKNESS_ATTACK_MIN_TIME, KnightQuestConfig.DARKNESS_ATTACK_MAX_TIME) * 20, 0, false, false));
 
                     }
                 }

@@ -12,6 +12,7 @@
 - Fixed the Uchigatana's active ability applying darkness to the wielder instead of the target on Fabric
 - Fixed the Khopesh not reflecting damage while wearing the Deepslate, Creeper or Squire sets on Fabric
 - Fixed the steel sword and axe attacking much faster than vanilla ones on Fabric
+- Fixed a crash when a minimum duration in the config was equal to or higher than its maximum
 
 # 1.9.7
 - Ratmen no longer drop a crossbow instead of their eye

@@ -14,6 +14,7 @@ import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -477,7 +478,7 @@ public class KQArmorItem extends ArmorItem {
                     if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.BLAZESET)) {
                         Random random = new Random();
                         if (event.getSource().getEntity() != null && random.nextFloat() < (float) KnightQuestConfig.BLAZE_FIRE_CHANCE)
-                            event.getSource().getEntity().setSecondsOnFire(random.nextInt(KnightQuestConfig.BLAZE_FIRE_DURATION_MIN, KnightQuestConfig.BLAZE_FIRE_DURATION_MAX));
+                            event.getSource().getEntity().setSecondsOnFire(Mth.nextInt(player.getRandom(), KnightQuestConfig.BLAZE_FIRE_DURATION_MIN, KnightQuestConfig.BLAZE_FIRE_DURATION_MAX));
                     }
 
                 if (KnightQuestConfig.DRAGONSET)

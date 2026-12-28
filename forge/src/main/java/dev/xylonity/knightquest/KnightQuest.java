@@ -3,8 +3,8 @@ package dev.xylonity.knightquest;
 import dev.xylonity.knightlib.KnightLib;
 import dev.xylonity.knightlib.registry.KnightLibBlocks;
 import dev.xylonity.knightlib.registry.KnightLibItems;
-import dev.xylonity.knightquest.config.KnightQuestCommonConfigs;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightlib.api.config.ConfigComposer;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.registry.KnightQuestCreativeModeTabs;
 import dev.xylonity.knightquest.registry.KnightQuestEntities;
 import dev.xylonity.knightquest.registry.KnightQuestEntityDrops;
@@ -15,10 +15,9 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.registries.DeferredRegister;
 import software.bernie.geckolib.GeckoLib;
 
@@ -34,8 +33,11 @@ public class KnightQuest {
     public KnightQuest() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
+        KnightQuestCommon.retireLegacyConfig(FMLPaths.CONFIGDIR.get());
+        ConfigComposer.registerConfig(MOD_ID, KnightQuestConfig.class);
+
         KnightQuestEntities.ENTITY.register(modEventBus);
-        KnightQuestEntityDrops.init(() -> KQConfigValues.DROP_CHANCE_RATMAN_EYE, () -> KQConfigValues.DROP_CHANCE_LIZZY_SCALE);
+        KnightQuestEntityDrops.init();
 
         GeckoLib.initialize();
 
@@ -43,8 +45,6 @@ public class KnightQuest {
         ITEMS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
         PARTICLES.register(modEventBus);
-
-        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, KnightQuestCommonConfigs.SPEC, "knightquest.toml");
 
         KnightQuestCreativeModeTabs.registerWeaponItem(KnightQuestWeapons.PALADIN_SWORD);
         KnightQuestCreativeModeTabs.registerWeaponItem(KnightQuestWeapons.KHOPESH);

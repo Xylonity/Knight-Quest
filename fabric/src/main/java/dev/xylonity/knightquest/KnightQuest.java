@@ -1,6 +1,7 @@
 package dev.xylonity.knightquest;
 
 import dev.xylonity.knightlib.KnightLib;
+import dev.xylonity.knightlib.api.config.ConfigComposer;
 import dev.xylonity.knightlib.registry.KnightLibBlocks;
 import dev.xylonity.knightlib.registry.KnightLibItems;
 import dev.xylonity.knightquest.client.entity.renderer.*;
@@ -10,8 +11,7 @@ import dev.xylonity.knightquest.common.entity.entities.*;
 import dev.xylonity.knightquest.common.event.KQExtraEvents;
 import dev.xylonity.knightquest.common.item.KQArmorItem;
 import dev.xylonity.knightquest.common.particle.*;
-import dev.xylonity.knightquest.config.InitializeConfig;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.datagen.KQEntitySpawn;
 import dev.xylonity.knightquest.registry.KnightQuestCreativeModeTabs;
 import dev.xylonity.knightquest.registry.KnightQuestEntities;
@@ -36,13 +36,13 @@ public class KnightQuest implements ModInitializer, ClientModInitializer {
 
     @Override
     public void onInitialize() {
+        KnightQuestCommon.retireLegacyConfig(FabricLoader.getInstance().getConfigDir());
+        ConfigComposer.registerConfig(MOD_ID, KnightQuestConfig.class);
+
         KnightQuestEntities.init();
-        KnightQuestEntityDrops.init(() -> KQConfigValues.DROP_CHANCE_RATMAN_EYE, () -> KQConfigValues.DROP_CHANCE_LIZZY_SCALE);
+        KnightQuestEntityDrops.init();
         KQEntitySpawn.init();
         KnightQuestWeapons.init();
-
-        if (FabricLoader.getInstance().isModLoaded("forgeconfigapiport"))
-            InitializeConfig.init();
 
         GeckoLib.initialize();
 

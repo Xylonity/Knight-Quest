@@ -1,11 +1,6 @@
 {
   "type": "forge:add_spawns",
-  "biomes": [
-    "minecraft:soul_sand_valley",
-    "minecraft:nether_wastes",
-    "minecraft:crimson_forest",
-    "minecraft:warped_forest"
-  ],
+  "biomes": "#knightquest:spawns/gremlin",
   "spawners": {
     "type": "knightquest:gremlin",
     "weight": 15,

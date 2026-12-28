@@ -1,62 +1,32 @@
 package dev.xylonity.knightquest.datagen;
 
+import dev.xylonity.knightquest.KnightQuest;
 import dev.xylonity.knightquest.common.entity.entities.LizzyEntity;
 import dev.xylonity.knightquest.registry.KnightQuestEntities;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public class KQEntitySpawn {
 
     public static void init() {
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DRIPSTONE_CAVES), MobCategory.MONSTER, KnightQuestEntities.RATMAN, 40, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.LUSH_CAVES), MobCategory.MONSTER, KnightQuestEntities.RATMAN, 40, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DESERT), MobCategory.MONSTER, KnightQuestEntities.RATMAN, 40, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.JUNGLE), MobCategory.MONSTER, KnightQuestEntities.RATMAN, 40, 1, 2);
-
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY), MobCategory.MONSTER, KnightQuestEntities.GREMLIN, 15, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.NETHER_WASTES), MobCategory.MONSTER, KnightQuestEntities.GREMLIN, 15, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.CRIMSON_FOREST), MobCategory.MONSTER, KnightQuestEntities.GREMLIN, 15, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.WARPED_FOREST), MobCategory.MONSTER, KnightQuestEntities.GREMLIN, 15, 1, 1);
-
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.BEACH), MobCategory.MONSTER, KnightQuestEntities.SWAMPMAN, 15, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.RIVER), MobCategory.MONSTER, KnightQuestEntities.SWAMPMAN, 15, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.JUNGLE), MobCategory.MONSTER, KnightQuestEntities.SWAMPMAN, 15, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SPARSE_JUNGLE), MobCategory.MONSTER, KnightQuestEntities.SWAMPMAN, 15, 1, 1);
-
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.FOREST), MobCategory.MONSTER, KnightQuestEntities.ELDBOMB, 25, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.TAIGA), MobCategory.MONSTER, KnightQuestEntities.ELDBOMB, 25, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH), MobCategory.MONSTER, KnightQuestEntities.ELDBOMB, 25, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SNOWY_PLAINS), MobCategory.MONSTER, KnightQuestEntities.ELDBOMB, 25, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SNOWY_SLOPES), MobCategory.MONSTER, KnightQuestEntities.ELDBOMB, 25, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SNOWY_TAIGA), MobCategory.MONSTER, KnightQuestEntities.ELDBOMB, 25, 1, 2);
-
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.FOREST), MobCategory.MONSTER, KnightQuestEntities.ELDKNIGHT, 13, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.TAIGA), MobCategory.MONSTER, KnightQuestEntities.ELDKNIGHT, 13, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH), MobCategory.MONSTER, KnightQuestEntities.ELDKNIGHT, 20, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SNOWY_PLAINS), MobCategory.MONSTER, KnightQuestEntities.ELDKNIGHT, 20, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SNOWY_SLOPES), MobCategory.MONSTER, KnightQuestEntities.ELDKNIGHT, 20, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SNOWY_TAIGA), MobCategory.MONSTER, KnightQuestEntities.ELDKNIGHT, 20, 1, 1);
-
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.FOREST), MobCategory.CREATURE, KnightQuestEntities.LIZZY, 6, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST), MobCategory.CREATURE, KnightQuestEntities.LIZZY, 5, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.TAIGA), MobCategory.CREATURE, KnightQuestEntities.LIZZY, 5, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.LUSH_CAVES), MobCategory.CREATURE, KnightQuestEntities.LIZZY, 4, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DESERT), MobCategory.CREATURE, KnightQuestEntities.LIZZY, 4, 1, 1);
-
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DARK_FOREST), MobCategory.MONSTER, KnightQuestEntities.GHOSTY, 14, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.TAIGA), MobCategory.MONSTER, KnightQuestEntities.GHOSTY, 18, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.BADLANDS), MobCategory.MONSTER, KnightQuestEntities.GHOSTY, 18, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.LUSH_CAVES), MobCategory.MONSTER, KnightQuestEntities.GHOSTY, 18, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.FOREST), MobCategory.MONSTER, KnightQuestEntities.GHOSTY, 18, 1, 1);
-
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.NETHER_WASTES), MobCategory.MONSTER, KnightQuestEntities.BADPATCH, 10, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.JUNGLE), MobCategory.MONSTER, KnightQuestEntities.BADPATCH, 10, 1, 2);
+        addSpawn("ratman", KnightQuestEntities.RATMAN, MobCategory.MONSTER, 40, 1, 2);
+        addSpawn("gremlin", KnightQuestEntities.GREMLIN, MobCategory.MONSTER, 15, 1, 1);
+        addSpawn("swampman", KnightQuestEntities.SWAMPMAN, MobCategory.MONSTER, 15, 1, 1);
+        addSpawn("eldbomb", KnightQuestEntities.ELDBOMB, MobCategory.MONSTER, 25, 1, 2);
+        addSpawn("eldknight", KnightQuestEntities.ELDKNIGHT, MobCategory.MONSTER, 20, 1, 1);
+        addSpawn("fallen_knight", KnightQuestEntities.FALLEN_KNIGHT, MobCategory.MONSTER, 2, 1, 1);
+        addSpawn("lizzy", KnightQuestEntities.LIZZY, MobCategory.CREATURE, 5, 1, 2);
+        addSpawn("ghosty", KnightQuestEntities.GHOSTY, MobCategory.MONSTER, 18, 1, 1);
+        addSpawn("bad_patch", KnightQuestEntities.BADPATCH, MobCategory.MONSTER, 10, 1, 2);
 
         SpawnPlacements.register(KnightQuestEntities.RATMAN, SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
@@ -70,10 +40,17 @@ public class KQEntitySpawn {
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
         SpawnPlacements.register(KnightQuestEntities.ELDKNIGHT, SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
+        SpawnPlacements.register(KnightQuestEntities.FALLEN_KNIGHT, SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
         SpawnPlacements.register(KnightQuestEntities.LIZZY, SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, LizzyEntity::checkMobSpawnRules);
         SpawnPlacements.register(KnightQuestEntities.BADPATCH, SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
+    }
+
+    private static void addSpawn(String name, EntityType<?> entity, MobCategory category, int weight, int minCount, int maxCount) {
+        TagKey<Biome> biomes = TagKey.create(Registries.BIOME, new ResourceLocation(KnightQuest.MOD_ID, "spawns/" + name));
+        BiomeModifications.addSpawn(BiomeSelectors.tag(biomes), category, entity, weight, minCount, maxCount);
     }
 
 }

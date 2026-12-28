@@ -4,7 +4,7 @@ import dev.xylonity.knightquest.common.item.KQFullSetChecker;
 import dev.xylonity.knightquest.common.item.weapons.CleaverWeapon;
 import dev.xylonity.knightquest.common.item.weapons.UchigatanaWeapon;
 import dev.xylonity.knightquest.common.material.KQArmorMaterials;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -21,31 +21,34 @@ public abstract class LivingEntityMixin {
     @ModifyVariable(method = "actuallyHurt", at = @At(value = "HEAD"), ordinal = 0, argsOnly = true)
     private float modifyDamage(float damageOriginal, DamageSource source) {
 
+        LivingEntity victim = (LivingEntity) (Object) this;
+
         // Attacker: Player
         if (source.getEntity() != null && source.getEntity() instanceof Player player) {
 
-            if (KQConfigValues.DRAGONSET && KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.DRAGONSET))
-                damageOriginal = (float) (damageOriginal * KQConfigValues.DRAGONSET_DAMAGE_MULTIPLIER);
+            if (KnightQuestConfig.DRAGONSET && KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.DRAGONSET))
+                damageOriginal = (float) (damageOriginal * KnightQuestConfig.DRAGONSET_DAMAGE_MULTIPLIER);
 
             ItemStack stack = player.getMainHandItem();
 
             // Uchigatana
-            if (stack.getItem() instanceof UchigatanaWeapon && KQConfigValues.UCHIGATANA && source.getEntity() instanceof LivingEntity entity) {
+            // The passives check the health of the entity being hit, not the one of the attacker
+            if (stack.getItem() instanceof UchigatanaWeapon && KnightQuestConfig.UCHIGATANA) {
                 if (stack.getOrCreateTag().getBoolean("ShouldDoActiveAttack")) {
                     stack.getOrCreateTag().putBoolean("ShouldDoActiveAttack", false);
-                    entity.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 1, false, false));
-                    damageOriginal = (float) (damageOriginal + damageOriginal * KQConfigValues.EXTRA_DAMAGE_UCHIGATANA);
+                    victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 1, false, false));
+                    damageOriginal = (float) (damageOriginal + damageOriginal * KnightQuestConfig.EXTRA_DAMAGE_UCHIGATANA);
                 }
-                if (entity.getHealth() < KQConfigValues.ENEMY_HEALTH_PASSIVE_UCHIGATANA * entity.getMaxHealth()) {
-                    damageOriginal = (float) (damageOriginal + damageOriginal * KQConfigValues.EXTRA_DAMAGE_PASSIVE_UCHIGATANA);
+                if (victim.getHealth() < KnightQuestConfig.ENEMY_HEALTH_PASSIVE_UCHIGATANA * victim.getMaxHealth()) {
+                    damageOriginal = (float) (damageOriginal + damageOriginal * KnightQuestConfig.EXTRA_DAMAGE_PASSIVE_UCHIGATANA);
                 }
 
             }
 
             // Cleaver
-            if (stack.getItem() instanceof CleaverWeapon && KQConfigValues.CLEAVER && source.getEntity() instanceof LivingEntity entity) {
-                if (entity.getHealth() > KQConfigValues.ENEMY_HEALTH_PASSIVE_CLEAVER * entity.getMaxHealth()) {
-                    damageOriginal = (float) (damageOriginal + damageOriginal * KQConfigValues.EXTRA_DAMAGE_PASSIVE_CLEAVER);
+            if (stack.getItem() instanceof CleaverWeapon && KnightQuestConfig.CLEAVER) {
+                if (victim.getHealth() > KnightQuestConfig.ENEMY_HEALTH_PASSIVE_CLEAVER * victim.getMaxHealth()) {
+                    damageOriginal = (float) (damageOriginal + damageOriginal * KnightQuestConfig.EXTRA_DAMAGE_PASSIVE_CLEAVER);
                 }
             }
 

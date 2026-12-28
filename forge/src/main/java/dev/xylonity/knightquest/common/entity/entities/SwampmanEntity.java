@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.entity.entities;
 
 import dev.xylonity.knightquest.common.entity.entities.ai.RangedAttackGoal;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.registry.KnightQuestParticles;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -95,8 +95,8 @@ public class SwampmanEntity extends Monster implements GeoEntity, RangedAttackMo
 
         AttributeInstance maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) {
-            maxHealth.setBaseValue(KQConfigValues.SWAMPMAN_MAX_HEALTH);
-            this.setHealth((float) KQConfigValues.SWAMPMAN_MAX_HEALTH);
+            maxHealth.setBaseValue(KnightQuestConfig.SWAMPMAN_MAX_HEALTH);
+            this.setHealth((float) KnightQuestConfig.SWAMPMAN_MAX_HEALTH);
         }
 
         return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);
@@ -111,7 +111,7 @@ public class SwampmanEntity extends Monster implements GeoEntity, RangedAttackMo
         double d3 = Math.sqrt(d0 * d0 + d2 * d2);
         swampmanAxeEntity.shoot(d0, d1 + d3 * (double)0.2F, d2, 1.3F, (float)(14 - this.level().getDifficulty().getId() * 4));
         this.playSound(SoundEvents.SKELETON_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
-        if (KQConfigValues.POISON_PHASE_2_SWAMPMAN)
+        if (KnightQuestConfig.POISON_PHASE_2_SWAMPMAN)
             swampmanAxeEntity.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0, true, true, true));
         this.level().addFreshEntity(swampmanAxeEntity);
     }
@@ -146,7 +146,7 @@ public class SwampmanEntity extends Monster implements GeoEntity, RangedAttackMo
         super.tick();
         if (this.getHealth() < getMaxHealth() * 0.5) {
 
-            if (!this.isHalfHealth && KQConfigValues.CAN_CHANGE_PHASE_SWAMPMAN) {
+            if (!this.isHalfHealth && KnightQuestConfig.CAN_CHANGE_PHASE_SWAMPMAN) {
                 this.level().addParticle(KnightQuestParticles.BLUEBLASTWAVE.get(), this.getX(), getY() - 0.48, getZ(), 2d, 0d, 0d);
                 this.level().playSound(null, this.blockPosition(), SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.HOSTILE, 1.0F, 1.0F);
                 this.isHalfHealth = true;
@@ -155,7 +155,7 @@ public class SwampmanEntity extends Monster implements GeoEntity, RangedAttackMo
             }
         }
         if (this.getPhase() == 2 && tickCount % 20 == 0) {
-            this.heal(KQConfigValues.PHASE_2_HEALING_SWAMPMAN);
+            this.heal(KnightQuestConfig.PHASE_2_HEALING_SWAMPMAN);
         }
     }
 

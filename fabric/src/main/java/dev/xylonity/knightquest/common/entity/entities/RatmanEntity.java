@@ -1,6 +1,6 @@
 package dev.xylonity.knightquest.common.entity.entities;
 
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -261,8 +261,8 @@ public class RatmanEntity extends Skeleton implements GeoEntity {
 
         AttributeInstance maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) {
-            maxHealth.setBaseValue(KQConfigValues.RATMAN_MAX_HEALTH);
-            this.setHealth((float) KQConfigValues.RATMAN_MAX_HEALTH);
+            maxHealth.setBaseValue(KnightQuestConfig.RATMAN_MAX_HEALTH);
+            this.setHealth((float) KnightQuestConfig.RATMAN_MAX_HEALTH);
         }
 
         return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);

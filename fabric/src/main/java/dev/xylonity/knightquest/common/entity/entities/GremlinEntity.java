@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.entity.entities;
 
 import dev.xylonity.knightquest.common.entity.entities.ai.NearestAttackableTargetGoal;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.registry.KnightQuestEntities;
 import dev.xylonity.knightquest.registry.KnightQuestParticles;
 import net.minecraft.core.BlockPos;
@@ -97,8 +97,8 @@ public class GremlinEntity extends Monster implements GeoEntity {
 
         AttributeInstance maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) {
-            maxHealth.setBaseValue(KQConfigValues.GREMLIN_MAX_HEALTH);
-            this.setHealth((float) KQConfigValues.GREMLIN_MAX_HEALTH);
+            maxHealth.setBaseValue(KnightQuestConfig.GREMLIN_MAX_HEALTH);
+            this.setHealth((float) KnightQuestConfig.GREMLIN_MAX_HEALTH);
         }
 
         return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);
@@ -114,9 +114,9 @@ public class GremlinEntity extends Monster implements GeoEntity {
     }
 
     private void updateAttributes() {
-        Objects.requireNonNull(getAttribute(Attributes.ATTACK_DAMAGE)).setBaseValue(getAttributeValue(Attributes.ATTACK_DAMAGE) * KQConfigValues.MULTIPLIER_GREMLIN_ATTACK_DAMAGE);
-        Objects.requireNonNull(getAttribute(Attributes.MOVEMENT_SPEED)).setBaseValue(getAttributeValue(Attributes.MOVEMENT_SPEED) * KQConfigValues.MULTIPLIER_GREMLIN_MOVEMENT_SPEED);
-        Objects.requireNonNull(getAttribute(Attributes.ATTACK_SPEED)).setBaseValue(getAttributeValue(Attributes.ATTACK_SPEED) * KQConfigValues.MULTIPLIER_GREMLIN_ATTACK_SPEED);
+        Objects.requireNonNull(getAttribute(Attributes.ATTACK_DAMAGE)).setBaseValue(getAttributeValue(Attributes.ATTACK_DAMAGE) * KnightQuestConfig.MULTIPLIER_GREMLIN_ATTACK_DAMAGE);
+        Objects.requireNonNull(getAttribute(Attributes.MOVEMENT_SPEED)).setBaseValue(getAttributeValue(Attributes.MOVEMENT_SPEED) * KnightQuestConfig.MULTIPLIER_GREMLIN_MOVEMENT_SPEED);
+        Objects.requireNonNull(getAttribute(Attributes.ATTACK_SPEED)).setBaseValue(getAttributeValue(Attributes.ATTACK_SPEED) * KnightQuestConfig.MULTIPLIER_GREMLIN_ATTACK_SPEED);
     }
 
     @Override
@@ -240,7 +240,7 @@ public class GremlinEntity extends Monster implements GeoEntity {
     @Override
     protected @NotNull InteractionResult mobInteract(Player pPlayer, @NotNull InteractionHand pHand) {
 
-        if (KQConfigValues.CAN_TAKE_GOLD_GREMLIN) {
+        if (KnightQuestConfig.CAN_TAKE_GOLD_GREMLIN) {
 
             ItemStack itemstack = pPlayer.getItemInHand(pHand);
             Item desiredItem = Items.GOLD_INGOT;

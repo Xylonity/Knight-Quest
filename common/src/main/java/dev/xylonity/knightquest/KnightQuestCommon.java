@@ -9,6 +9,10 @@ import dev.xylonity.knightquest.registry.KnightQuestSounds;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ServiceLoader;
 
 public class KnightQuestCommon {
@@ -29,6 +33,22 @@ public class KnightQuestCommon {
                 KnightLib.Usage.GREAT_CHALICE,
                 KnightLib.Usage.GREEN_ESSENCES
         );
+    }
+
+    public static void retireLegacyConfig(Path configDir) {
+        final Path file = configDir.resolve(MOD_ID + ".toml");
+
+        try {
+            if (Files.exists(file) && Files.readString(file).contains("Configuration\"]")) {
+                Files.move(file, file.resolveSibling(MOD_ID + ".toml.old"), StandardCopyOption.REPLACE_EXISTING);
+                LOGGER.warn("{}.toml used an old format and was renamed to {}.toml.old, a new one will be created with the default values", MOD_ID, MOD_ID);
+            }
+
+        }
+        catch (IOException exception) {
+            LOGGER.warn("Could not rename the old {}.toml: {}", MOD_ID, exception.getMessage());
+        }
+
     }
 
 }

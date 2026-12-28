@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:beach",
+    "minecraft:river",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle"
+  ]
+}

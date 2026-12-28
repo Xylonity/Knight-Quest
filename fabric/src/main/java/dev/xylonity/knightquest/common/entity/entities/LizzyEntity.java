@@ -1,6 +1,6 @@
 package dev.xylonity.knightquest.common.entity.entities;
 
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -63,8 +63,8 @@ public class LizzyEntity extends Animal implements GeoEntity {
 
         AttributeInstance maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) {
-            maxHealth.setBaseValue(KQConfigValues.LIZZY_MAX_HEALTH);
-            this.setHealth((float) KQConfigValues.LIZZY_MAX_HEALTH);
+            maxHealth.setBaseValue(KnightQuestConfig.LIZZY_MAX_HEALTH);
+            this.setHealth((float) KnightQuestConfig.LIZZY_MAX_HEALTH);
         }
 
         return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);

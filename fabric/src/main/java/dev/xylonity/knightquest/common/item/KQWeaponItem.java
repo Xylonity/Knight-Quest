@@ -3,7 +3,7 @@ package dev.xylonity.knightquest.common.item;
 import dev.xylonity.knightlib.api.interop.GreatChaliceState;
 import dev.xylonity.knightlib.common.blockentity.GreatChaliceBlockEntity;
 import dev.xylonity.knightlib.registry.KnightLibBlocks;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -43,6 +43,11 @@ public abstract class KQWeaponItem extends SwordItem {
         CompoundTag tag = stack.getOrCreateTag();
         BlockEntity blockEntity = level.getBlockEntity(pos);
 
+        // Abilities disabled through the config
+        if (!isEnabled()) {
+            return InteractionResult.PASS;
+        }
+
         if (blockEntity instanceof GreatChaliceBlockEntity be && !level.isClientSide && be.isFull() && be.getState() == GreatChaliceState.CHAOTIC) {
             be.setCharges(0);
             level.playSound(null, pos, SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.BLOCKS, 1, 1);
@@ -61,6 +66,10 @@ public abstract class KQWeaponItem extends SwordItem {
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+
+        if (!isEnabled()) {
+            return InteractionResultHolder.pass(stack);
+        }
 
         BlockHitResult blockHit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
 
@@ -105,20 +114,20 @@ public abstract class KQWeaponItem extends SwordItem {
 
             if (!isActivated) pTooltipComponents.add(Component.translatable("tooltip.weapon.knightquest.disabled_abilities"));
             pTooltipComponents.add(Component.translatable("tooltip.weapon.knightquest." + getName() + ".active",
-                    KQConfigValues.SPEED_TICKS_KUKRI / 20F,
-                    KQConfigValues.INV_TICKS_PALADIN / 20F,
-                    (int) Math.floor(KQConfigValues.EXTRA_DAMAGE_UCHIGATANA * 100),
-                    KQConfigValues.REFLECTION_TIME_KHOPESH / 20F,
-                    KQConfigValues.TICKS_CLEAVER / 20));
+                    KnightQuestConfig.SPEED_TICKS_KUKRI / 20F,
+                    KnightQuestConfig.INV_TICKS_PALADIN / 20F,
+                    (int) Math.floor(KnightQuestConfig.EXTRA_DAMAGE_UCHIGATANA * 100),
+                    KnightQuestConfig.REFLECTION_TIME_KHOPESH / 20F,
+                    KnightQuestConfig.TICKS_CLEAVER / 20));
             pTooltipComponents.add(Component.translatable("tooltip.weapon.knightquest." + getName() + ".passive",
-                    (int) Math.floor(KQConfigValues.EXTRA_DAMAGE_PASSIVE_UCHIGATANA * 100),
-                    (int) Math.floor(KQConfigValues.ENEMY_HEALTH_PASSIVE_UCHIGATANA * 100),
-                    (int) Math.floor(KQConfigValues.CHANCE_BURN_KHOPESH * 100),
-                    KQConfigValues.REGEN_HP_PALADIN,
-                    KQConfigValues.REGEN_TICKS_PALADIN / 20,
-                    (int) Math.floor(KQConfigValues.REGEN_MAX_PALADIN * 100),
-                    (int) Math.floor(KQConfigValues.EXTRA_DAMAGE_PASSIVE_CLEAVER * 100),
-                    (int) Math.floor(KQConfigValues.ENEMY_HEALTH_PASSIVE_CLEAVER * 100)));
+                    (int) Math.floor(KnightQuestConfig.EXTRA_DAMAGE_PASSIVE_UCHIGATANA * 100),
+                    (int) Math.floor(KnightQuestConfig.ENEMY_HEALTH_PASSIVE_UCHIGATANA * 100),
+                    (int) Math.floor(KnightQuestConfig.CHANCE_BURN_KHOPESH * 100),
+                    KnightQuestConfig.REGEN_HP_PALADIN,
+                    KnightQuestConfig.REGEN_TICKS_PALADIN / 20,
+                    (int) Math.floor(KnightQuestConfig.REGEN_MAX_PALADIN * 100),
+                    (int) Math.floor(KnightQuestConfig.EXTRA_DAMAGE_PASSIVE_CLEAVER * 100),
+                    (int) Math.floor(KnightQuestConfig.ENEMY_HEALTH_PASSIVE_CLEAVER * 100)));
             if (!isActivated) pTooltipComponents.add(Component.translatable("tooltip.weapon.knightquest.use_chalice"));
         }
 

@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.item.weapons;
 
 import dev.xylonity.knightquest.common.item.KQWeaponItem;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -17,12 +17,12 @@ public class KukriWeapon extends KQWeaponItem {
 
     @Override
     public void interaction(Level level, Player player, InteractionHand hand) {
-        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, KQConfigValues.SPEED_TICKS_KUKRI, 0, false, false));
+        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, KnightQuestConfig.SPEED_TICKS_KUKRI, 0, false, false));
     }
 
     @Override
     public int getCooldownTicks() {
-        return KQConfigValues.COOLDOWN_KUKRI;
+        return KnightQuestConfig.COOLDOWN_KUKRI;
     }
 
     @Override
@@ -32,7 +32,7 @@ public class KukriWeapon extends KQWeaponItem {
 
     @Override
     protected boolean isEnabled() {
-        return KQConfigValues.KUKRI;
+        return KnightQuestConfig.KUKRI;
     }
 
 }

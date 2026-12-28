@@ -53,10 +53,6 @@ subprojects {
             url "https://cursemaven.com"
         }
         maven {
-            name = "Fuzs Mod Resources"
-            url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
-        }
-        maven {
             name = "Xylonity's maven"
             url = "https://raw.githubusercontent.com/Xylonity/maven-centralish/main/maven/"
         }

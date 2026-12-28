@@ -1,6 +1,6 @@
 package dev.xylonity.knightquest.common.entity.entities;
 
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.registry.KnightQuestParticles;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
@@ -57,8 +57,8 @@ public class EldBombEntity extends Creeper implements GeoEntity {
 
         AttributeInstance maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) {
-            maxHealth.setBaseValue(KQConfigValues.ELDBOMB_MAX_HEALTH);
-            this.setHealth((float) KQConfigValues.ELDBOMB_MAX_HEALTH);
+            maxHealth.setBaseValue(KnightQuestConfig.ELDBOMB_MAX_HEALTH);
+            this.setHealth((float) KnightQuestConfig.ELDBOMB_MAX_HEALTH);
         }
 
         return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);

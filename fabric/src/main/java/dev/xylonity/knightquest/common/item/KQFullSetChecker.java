@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.item;
 
 import dev.xylonity.knightquest.common.material.KQArmorMaterials;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 public class KQFullSetChecker {
 
     public static boolean hasFullSetOn(Player player, KQArmorMaterials material) {
-        int requiredPieces = KQConfigValues.REQUIRED_ARMOR_PIECES;
+        int requiredPieces = KnightQuestConfig.REQUIRED_ARMOR_PIECES;
         int equippedPieces = 0;
 
         for (ItemStack armorStack : player.getInventory().armor) {

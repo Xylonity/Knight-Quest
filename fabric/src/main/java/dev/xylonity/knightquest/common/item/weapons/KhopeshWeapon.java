@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.item.weapons;
 
 import dev.xylonity.knightquest.common.item.KQWeaponItem;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Tier;
@@ -20,7 +20,7 @@ public class KhopeshWeapon extends KQWeaponItem {
 
     @Override
     public int getCooldownTicks() {
-        return KQConfigValues.COOLDOWN_KHOPESH;
+        return KnightQuestConfig.COOLDOWN_KHOPESH;
     }
 
     @Override
@@ -30,6 +30,6 @@ public class KhopeshWeapon extends KQWeaponItem {
 
     @Override
     protected boolean isEnabled() {
-        return KQConfigValues.KHOPESH;
+        return KnightQuestConfig.KHOPESH;
     }
 }

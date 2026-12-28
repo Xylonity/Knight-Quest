@@ -3,7 +3,7 @@ package dev.xylonity.knightquest.common.entity.boss;
 import dev.xylonity.knightlib.api.sound.music.IBossMusicProvider;
 import dev.xylonity.knightquest.common.ai.navigator.GroundNavigator;
 import dev.xylonity.knightquest.common.entity.boss.ai.*;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.registry.KnightQuestSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -257,13 +257,13 @@ public class NethermanEntity extends Monster implements GeoEntity, IBossMusicPro
         if (!initAttributes) {
             AttributeInstance maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
             if (maxHealth != null) {
-                maxHealth.setBaseValue(KQConfigValues.NETHERMAN_HEALTH);
-                this.setHealth((float) KQConfigValues.NETHERMAN_HEALTH);
+                maxHealth.setBaseValue(KnightQuestConfig.NETHERMAN_HEALTH);
+                this.setHealth((float) KnightQuestConfig.NETHERMAN_HEALTH);
             }
 
             AttributeInstance attackDmg = this.getAttribute(Attributes.ATTACK_DAMAGE);
             if (attackDmg != null) {
-                attackDmg.setBaseValue(KQConfigValues.NETHERMAN_DAMAGE);
+                attackDmg.setBaseValue(KnightQuestConfig.NETHERMAN_DAMAGE);
             }
 
             initAttributes = true;
@@ -381,7 +381,7 @@ public class NethermanEntity extends Monster implements GeoEntity, IBossMusicPro
     @Override
     public void die(@NotNull DamageSource pDamageSource) {
         super.die(pDamageSource);
-        if (KQConfigValues.RESTORE_BLOCKS_POST_DEATH && this.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING))
+        if (KnightQuestConfig.RESTORE_BLOCKS_POST_DEATH && this.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING))
             restoreBlocks();
     }
 
@@ -407,7 +407,7 @@ public class NethermanEntity extends Monster implements GeoEntity, IBossMusicPro
 
             boolean isDamaged = super.hurt(pSource, pAmount);
 
-            if (KQConfigValues.TELEPORT_ON_HIT) teleport();
+            if (KnightQuestConfig.TELEPORT_ON_HIT) teleport();
 
             return isDamaged;
 
@@ -465,7 +465,7 @@ public class NethermanEntity extends Monster implements GeoEntity, IBossMusicPro
 
         if (this.level() instanceof ServerLevel) {
             if (this.deathTime > 0 && this.deathTime % 10 == 0) {
-                ExperienceOrb.award((ServerLevel) this.level(), this.position(), Mth.floor((float) KQConfigValues.EXPERIENCE_DROP_AMOUNT * 0.08F));
+                ExperienceOrb.award((ServerLevel) this.level(), this.position(), Mth.floor((float) KnightQuestConfig.EXPERIENCE_DROP_AMOUNT * 0.08F));
             }
         }
 

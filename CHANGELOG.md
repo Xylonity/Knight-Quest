@@ -15,6 +15,7 @@
 - Fixed the Khopesh's reflection, the Uchigatana's abilities, the Cleaver's passive, the Dragon set's extra damage and the Deepslate, Creeper and Squire sets not working on Fabric dedicated servers
 - Fixed the steel axe using the stats of the steel sword, which made it deal less damage and chop wood slower than by hand
 - Fixed a crash when a minimum duration in the config was equal to or higher than its maximum
+- Added a Vietnamese translation (thanks to godkyo98)
 
 # 1.9.4
 - Ratmen no longer drop a crossbow instead of their eye

@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.entity.entities;
 
 import dev.xylonity.knightquest.KnightQuestCommon;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.registry.KnightQuestItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -111,8 +111,8 @@ public class FallenKnightEntity extends Monster implements GeoEntity {
 
         AttributeInstance maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) {
-            maxHealth.setBaseValue(KQConfigValues.FALLENKNIGHT_MAX_HEALTH.get());
-            this.setHealth(KQConfigValues.FALLENKNIGHT_MAX_HEALTH.get().floatValue());
+            maxHealth.setBaseValue(KnightQuestConfig.FALLENKNIGHT_MAX_HEALTH);
+            this.setHealth((float) KnightQuestConfig.FALLENKNIGHT_MAX_HEALTH);
         }
 
         return super.finalizeSpawn(pLevel, pDifficulty, pSpawnType, pSpawnGroupData);

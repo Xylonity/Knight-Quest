@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.entity.entities;
 
 import dev.xylonity.knightquest.KnightQuestCommon;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.registry.KnightQuestEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -64,8 +64,8 @@ public class EldKnightEntity extends Monster implements GeoEntity {
 
         AttributeInstance maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) {
-            maxHealth.setBaseValue(KQConfigValues.ELDKNIGHT_MAX_HEALTH.get());
-            this.setHealth(KQConfigValues.ELDKNIGHT_MAX_HEALTH.get().floatValue());
+            maxHealth.setBaseValue(KnightQuestConfig.ELDKNIGHT_MAX_HEALTH);
+            this.setHealth((float) KnightQuestConfig.ELDKNIGHT_MAX_HEALTH);
         }
 
         return super.finalizeSpawn(pLevel, pDifficulty, pSpawnType, pSpawnGroupData);
@@ -152,13 +152,13 @@ public class EldKnightEntity extends Monster implements GeoEntity {
 
         if (summoned && counter > 80) {
 
-            if (KQConfigValues.POISON_ELDKNIGHT.get()) {
+            if (KnightQuestConfig.POISON_ELDKNIGHT) {
                 summonParticle();
                 poisonNearbyPlayers();
             }
 
             if (this.getHealth() < this.getMaxHealth() * 0.75) {
-                this.heal(KQConfigValues.HEAL_ELDKNIGHT.get().floatValue());
+                this.heal((float) KnightQuestConfig.HEAL_ELDKNIGHT);
             }
 
             counter = 0;
@@ -186,10 +186,10 @@ public class EldKnightEntity extends Monster implements GeoEntity {
 
     private void summonMinions() {
         double distance = 3.0;
-        double angle = KQConfigValues.HEAL_ELDKNIGHT.get().floatValue() != 0 ? Math.toRadians((double) 360 / KQConfigValues.NUM_ELDBOMB_ELDKNIGHT.get()) : Math.toRadians(120);
+        double angle = (float) KnightQuestConfig.HEAL_ELDKNIGHT != 0 ? Math.toRadians((double) 360 / KnightQuestConfig.NUM_ELDBOMB_ELDKNIGHT) : Math.toRadians(120);
         boolean punch = false;
 
-        for (int i = 0; i < KQConfigValues.NUM_ELDBOMB_ELDKNIGHT.get(); i++) {
+        for (int i = 0; i < KnightQuestConfig.NUM_ELDBOMB_ELDKNIGHT; i++) {
             double xOffset = distance * Math.cos(angle * i);
             double zOffset = distance * Math.sin(angle * i);
             EldBombEntity entity = KnightQuestEntities.ELDBOMB.get().create(serverWorld);

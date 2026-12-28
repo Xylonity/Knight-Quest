@@ -1,13 +1,6 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": [
-    "minecraft:forest",
-    "minecraft:taiga",
-    "minecraft:snowy_beach",
-    "minecraft:snowy_plains",
-    "minecraft:snowy_slopes",
-    "minecraft:snowy_taiga"
-  ],
+  "biomes": "#knightquest:spawns/eldbomb",
   "spawners": {
     "type": "knightquest:eldbomb",
     "weight": 25,

@@ -1,6 +1,7 @@
 package dev.xylonity.knightquest;
 
-import dev.xylonity.knightquest.config.KnightQuestCommonConfigs;
+import dev.xylonity.knightlib.api.config.ConfigComposer;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.registry.KnightQuestCreativeModeTabs;
 import dev.xylonity.knightquest.registry.KnightQuestEntities;
 import dev.xylonity.knightquest.registry.KnightQuestWeapons;
@@ -14,8 +15,7 @@ import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -31,6 +31,8 @@ public class KnightQuest {
     public static final DeferredRegister<EntityType<?>> ENTITY = DeferredRegister.create(Registries.ENTITY_TYPE, KnightQuest.MOD_ID);
 
     public KnightQuest(IEventBus modEventBus, ModContainer modContainer) {
+        KnightQuestCommon.retireLegacyConfig(FMLPaths.CONFIGDIR.get());
+        ConfigComposer.registerConfig(MOD_ID, KnightQuestConfig.class);
 
         ARMOR_MATERIALS.register(modEventBus);
         SOUNDS.register(modEventBus);
@@ -41,9 +43,6 @@ public class KnightQuest {
 
         modEventBus.<EntityAttributeCreationEvent>addListener(event -> KnightQuestEntities.registerEntityAttributes(event::put));
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, KnightQuestCommonConfigs.SPEC, "knightquest.toml");
-        modEventBus.addListener(this::onCommonSetup);
-
         KnightQuestCreativeModeTabs.registerWeaponItem(KnightQuestWeapons.PALADIN_SWORD);
         KnightQuestCreativeModeTabs.registerWeaponItem(KnightQuestWeapons.KHOPESH);
         KnightQuestCreativeModeTabs.registerWeaponItem(KnightQuestWeapons.CLEAVER);
@@ -53,12 +52,6 @@ public class KnightQuest {
 
         KnightQuestCommon.init();
 
-    }
-
-    private void onCommonSetup(ModConfigEvent e) {
-        if (e.getConfig().getType() == ModConfig.Type.COMMON) {
-            KnightQuestCommonConfigs.assignValues();
-        }
     }
 
 }

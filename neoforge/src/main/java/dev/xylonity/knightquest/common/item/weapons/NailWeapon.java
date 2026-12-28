@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.item.weapons;
 
 import dev.xylonity.knightquest.common.item.KQWeaponItem;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -35,7 +35,7 @@ public class NailWeapon extends KQWeaponItem {
 
     @Override
     public int getCooldownTicks() {
-        return KQConfigValues.COOLDOWN_NAIL.get();
+        return KnightQuestConfig.COOLDOWN_NAIL;
     }
 
     @Override
@@ -45,7 +45,7 @@ public class NailWeapon extends KQWeaponItem {
 
     @Override
     protected boolean isEnabled() {
-        return KQConfigValues.NAIL.get();
+        return KnightQuestConfig.NAIL;
     }
 
     private static void handleClientSideDoubleJump(Player player) {
@@ -55,7 +55,7 @@ public class NailWeapon extends KQWeaponItem {
             if (player.level().isClientSide) {
                 doubleJumpStates.put(player.getUUID(), false);
 
-                double dashSpeed = KQConfigValues.DASH_POWER_NAIL.get();
+                double dashSpeed = KnightQuestConfig.DASH_POWER_NAIL;
 
                 player.setDeltaMovement(player.getLookAngle().scale(dashSpeed));
             }

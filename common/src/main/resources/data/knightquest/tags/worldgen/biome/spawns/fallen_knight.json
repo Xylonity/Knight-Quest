@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:forest",
+    "#minecraft:is_taiga",
+    "minecraft:desert"
+  ]
+}

@@ -2,7 +2,7 @@ package dev.xylonity.knightquest.common.entity.boss.ai;
 
 import dev.xylonity.knightquest.common.entity.boss.NethermanCloneEntity;
 import dev.xylonity.knightquest.common.entity.boss.NethermanEntity;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.registry.KnightQuestEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -70,7 +70,7 @@ public class NethermanClonesGoal extends Goal {
 
                     this.netherman.level().playSound(null, this.netherman.blockPosition(), SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.BLOCKS, 1f, 1f);
 
-                    for (int i = 0; i < KQConfigValues.MAX_NETHERMAN_CLONES.get(); i++) {
+                    for (int i = 0; i < KnightQuestConfig.MAX_NETHERMAN_CLONES; i++) {
                         double angle = this.netherman.getRandom().nextDouble() * 2 * Math.PI;
                         double distance = this.netherman.getRandom().nextDouble() * 30;
 

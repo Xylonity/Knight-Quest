@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.item.weapons;
 
 import dev.xylonity.knightquest.common.item.KQWeaponItem;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -22,13 +22,13 @@ public class KhopeshWeapon extends KQWeaponItem {
 
         CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
 
-        data = data.update(tag -> tag.putLong("LastUsed", level.getGameTime()));
+        data = data.update(tag -> tag.putLong("KhopeshActive", level.getGameTime()));
         stack.set(DataComponents.CUSTOM_DATA, data);
     }
 
     @Override
     public int getCooldownTicks() {
-        return KQConfigValues.COOLDOWN_KHOPESH.get();
+        return KnightQuestConfig.COOLDOWN_KHOPESH;
     }
 
     @Override
@@ -38,6 +38,6 @@ public class KhopeshWeapon extends KQWeaponItem {
 
     @Override
     protected boolean isEnabled() {
-        return KQConfigValues.KHOPESH.get();
+        return KnightQuestConfig.KHOPESH;
     }
 }

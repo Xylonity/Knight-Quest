@@ -1,6 +1,6 @@
 package dev.xylonity.knightquest.common.entity.entities;
 
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -54,8 +54,8 @@ public class BadPatchEntity extends Monster implements GeoEntity {
 
         AttributeInstance maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) {
-            maxHealth.setBaseValue(KQConfigValues.BADPATCH_MAX_HEALTH.get());
-            this.setHealth(KQConfigValues.BADPATCH_MAX_HEALTH.get().floatValue());
+            maxHealth.setBaseValue(KnightQuestConfig.BADPATCH_MAX_HEALTH);
+            this.setHealth((float) KnightQuestConfig.BADPATCH_MAX_HEALTH);
         }
 
         return super.finalizeSpawn(pLevel, pDifficulty, pSpawnType, pSpawnGroupData);

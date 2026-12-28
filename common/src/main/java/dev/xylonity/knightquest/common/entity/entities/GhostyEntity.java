@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.entity.entities;
 
 import dev.xylonity.knightquest.KnightQuestCommon;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.registry.KnightQuestParticles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -102,7 +102,7 @@ public class GhostyEntity extends Monster implements GeoEntity {
             }
         }
 
-        List<Monster> nearbyMonsters = serverWorld.getEntitiesOfClass(Monster.class, this.getBoundingBox().inflate(KQConfigValues.INVULNERABILITY_RADIUS_GHOSTY.get().floatValue()));
+        List<Monster> nearbyMonsters = serverWorld.getEntitiesOfClass(Monster.class, this.getBoundingBox().inflate((float) KnightQuestConfig.INVULNERABILITY_RADIUS_GHOSTY));
         for (Monster monster : nearbyMonsters) {
             monster.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, 4, false, false, false));
             if (!(monster instanceof GhostyEntity))

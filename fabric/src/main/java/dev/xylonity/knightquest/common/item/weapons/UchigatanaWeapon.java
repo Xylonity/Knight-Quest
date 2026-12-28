@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.item.weapons;
 
 import dev.xylonity.knightquest.common.item.KQWeaponItem;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -28,7 +28,7 @@ public class UchigatanaWeapon extends KQWeaponItem {
 
     @Override
     public int getCooldownTicks() {
-        return KQConfigValues.COOLDOWN_UCHIGATANA.get();
+        return KnightQuestConfig.COOLDOWN_UCHIGATANA;
     }
 
     @Override
@@ -38,6 +38,6 @@ public class UchigatanaWeapon extends KQWeaponItem {
 
     @Override
     protected boolean isEnabled() {
-        return KQConfigValues.UCHIGATANA.get();
+        return KnightQuestConfig.UCHIGATANA;
     }
 }

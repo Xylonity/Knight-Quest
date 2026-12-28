@@ -1,10 +1,11 @@
 package dev.xylonity.knightquest;
 
+import dev.xylonity.knightlib.api.config.ConfigComposer;
 import dev.xylonity.knightquest.client.entity.renderer.*;
 import dev.xylonity.knightquest.common.event.KQArmorEvents;
 import dev.xylonity.knightquest.common.event.KQExtraEvents;
 import dev.xylonity.knightquest.common.particle.*;
-import dev.xylonity.knightquest.config.InitializeConfig;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.datagen.KQEntitySpawn;
 import dev.xylonity.knightquest.registry.KnightQuestCreativeModeTabs;
 import dev.xylonity.knightquest.registry.KnightQuestEntities;
@@ -27,12 +28,11 @@ public class KnightQuest implements ModInitializer, ClientModInitializer {
 
     @Override
     public void onInitialize() {
+        KnightQuestCommon.retireLegacyConfig(FabricLoader.getInstance().getConfigDir());
+        ConfigComposer.registerConfig(MOD_ID, KnightQuestConfig.class);
 
         KQEntitySpawn.register();
         KnightQuestWeapons.init();
-
-        if (FabricLoader.getInstance().isModLoaded("forgeconfigapiport"))
-            InitializeConfig.init();
 
         UseBlockCallback.EVENT.register(new KQExtraEvents());
         ServerTickEvents.END_SERVER_TICK.register(new KQArmorEvents.OnEntityTickEvent());

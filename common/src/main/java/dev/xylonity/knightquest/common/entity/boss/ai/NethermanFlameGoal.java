@@ -1,13 +1,14 @@
 package dev.xylonity.knightquest.common.entity.boss.ai;
 
 import dev.xylonity.knightquest.common.entity.boss.NethermanEntity;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
@@ -126,7 +127,7 @@ public class NethermanFlameGoal extends Goal {
                         }
                     }
 
-                    this.netherman.getTarget().setRemainingFireTicks(this.netherman.getTarget().getRandom().nextInt(KQConfigValues.FIRE_ATTACK_MIN_TIME.get(), KQConfigValues.FIRE_ATTACK_MAX_TIME.get()) * 20);
+                    this.netherman.getTarget().setRemainingFireTicks(Mth.nextInt(this.netherman.getTarget().getRandom(), KnightQuestConfig.FIRE_ATTACK_MIN_TIME, KnightQuestConfig.FIRE_ATTACK_MAX_TIME) * 20);
                 }
 
                 if (this.chargeTime == 0) {

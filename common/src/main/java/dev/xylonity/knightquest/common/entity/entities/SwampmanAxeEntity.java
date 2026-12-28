@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.entity.entities;
 
 import com.google.common.collect.Sets;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import dev.xylonity.knightquest.registry.KnightQuestEntities;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -98,7 +98,7 @@ public class SwampmanAxeEntity extends AbstractSwampmanAxeEntity implements GeoE
     protected void onHitEntity(EntityHitResult pResult) {
         super.onHitEntity(pResult);
         Entity entity = pResult.getEntity();
-        if (entity instanceof LivingEntity livingEntity && KQConfigValues.POISON_PHASE_2_SWAMPMAN.get()) {
+        if (entity instanceof LivingEntity livingEntity && KnightQuestConfig.POISON_PHASE_2_SWAMPMAN) {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0, true, true, true));
         }
     }

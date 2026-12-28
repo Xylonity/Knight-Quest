@@ -2,7 +2,7 @@ package dev.xylonity.knightquest.registry;
 
 import dev.xylonity.knightlib.api.loot.KnightLibLoot;
 import dev.xylonity.knightquest.KnightQuestCommon;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -16,13 +16,13 @@ public class KnightQuestEntityDrops {
     public static void init() {
         KnightLibLoot.builder()
                 .tag(RATMAN_EYE_DROP)
-                .chance(() -> KQConfigValues.DROP_CHANCE_RATMAN_EYE.get().floatValue())
+                .chance(() -> (float) KnightQuestConfig.DROP_CHANCE_RATMAN_EYE)
                 .item(KnightQuestItems.RATMAN_EYE)
                 .submit();
 
         KnightLibLoot.builder()
                 .tag(LIZZY_SCALE_DROP)
-                .chance(() -> KQConfigValues.DROP_CHANCE_LIZZY_SCALE.get().floatValue())
+                .chance(() -> (float) KnightQuestConfig.DROP_CHANCE_LIZZY_SCALE)
                 .item(KnightQuestItems.LIZZY_SCALE)
                 .count(1, 2)
                 .submit();

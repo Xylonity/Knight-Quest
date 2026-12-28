@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.entity.boss.ai;
 
 import dev.xylonity.knightquest.common.entity.boss.NethermanEntity;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
@@ -131,7 +131,7 @@ public class NethermanIceGoal extends Goal {
                         }
                     }
 
-                    this.netherman.getTarget().setTicksFrozen(this.netherman.getTarget().getTicksFrozen() + KQConfigValues.ICE_ATTACK_FREEZE_TICKS.get());
+                    this.netherman.getTarget().setTicksFrozen(this.netherman.getTarget().getTicksFrozen() + KnightQuestConfig.ICE_ATTACK_FREEZE_TICKS);
                 }
 
                 if (this.chargeTime == 0) {

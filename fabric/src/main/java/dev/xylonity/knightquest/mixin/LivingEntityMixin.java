@@ -4,7 +4,7 @@ import dev.xylonity.knightquest.common.item.KQFullSetChecker;
 import dev.xylonity.knightquest.common.item.weapons.CleaverWeapon;
 import dev.xylonity.knightquest.common.item.weapons.UchigatanaWeapon;
 import dev.xylonity.knightquest.common.material.KQArmorMaterials;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.damagesource.DamageSource;
@@ -24,35 +24,39 @@ public abstract class LivingEntityMixin {
     @ModifyVariable(method = "actuallyHurt", at = @At(value = "HEAD"), ordinal = 0, argsOnly = true)
     private float modifyDamage(float damageOriginal, DamageSource source) {
 
+        LivingEntity victim = (LivingEntity) (Object) this;
+
         // Attacker: Player
         if (source.getEntity() != null && source.getEntity() instanceof Player player) {
 
-            if (KQConfigValues.DRAGONSET.get() && KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.DRAGONSET))
-                damageOriginal = damageOriginal * KQConfigValues.DRAGONSET_DAMAGE_MULTIPLIER.get().floatValue();
+            if (KnightQuestConfig.DRAGONSET && KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.DRAGONSET))
+                damageOriginal = damageOriginal * (float) KnightQuestConfig.DRAGONSET_DAMAGE_MULTIPLIER;
 
             ItemStack stack = player.getMainHandItem();
 
             // Uchigatana
-            if (stack.getItem() instanceof UchigatanaWeapon && KQConfigValues.UCHIGATANA.get() && source.getEntity() instanceof LivingEntity entity) {
+            // The passives check the health of the entity being hit, not the one of the attacker
+            if (stack.getItem() instanceof UchigatanaWeapon && KnightQuestConfig.UCHIGATANA) {
 
                 CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
                 CompoundTag dataTag = customData.copyTag();
 
                 if (dataTag.getBoolean("ShouldDoActiveAttack")) {
                     dataTag.putBoolean("ShouldDoActiveAttack", false);
-                    entity.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 1, false, false));
-                    damageOriginal = damageOriginal + damageOriginal * KQConfigValues.EXTRA_DAMAGE_UCHIGATANA.get().floatValue();
+                    stack.set(DataComponents.CUSTOM_DATA, CustomData.of(dataTag));
+                    victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 1, false, false));
+                    damageOriginal = damageOriginal + damageOriginal * (float) KnightQuestConfig.EXTRA_DAMAGE_UCHIGATANA;
                 }
-                if (entity.getHealth() < KQConfigValues.ENEMY_HEALTH_PASSIVE_UCHIGATANA.get().floatValue() * entity.getMaxHealth()) {
-                    damageOriginal = damageOriginal + damageOriginal * KQConfigValues.EXTRA_DAMAGE_PASSIVE_UCHIGATANA.get().floatValue();
+                if (victim.getHealth() < (float) KnightQuestConfig.ENEMY_HEALTH_PASSIVE_UCHIGATANA * victim.getMaxHealth()) {
+                    damageOriginal = damageOriginal + damageOriginal * (float) KnightQuestConfig.EXTRA_DAMAGE_PASSIVE_UCHIGATANA;
                 }
 
             }
 
             // Cleaver
-            if (stack.getItem() instanceof CleaverWeapon && KQConfigValues.CLEAVER.get() && source.getEntity() instanceof LivingEntity entity) {
-                if (entity.getHealth() > KQConfigValues.ENEMY_HEALTH_PASSIVE_CLEAVER.get().floatValue() * entity.getMaxHealth()) {
-                    damageOriginal = damageOriginal + damageOriginal * KQConfigValues.EXTRA_DAMAGE_PASSIVE_CLEAVER.get().floatValue();
+            if (stack.getItem() instanceof CleaverWeapon && KnightQuestConfig.CLEAVER) {
+                if (victim.getHealth() > (float) KnightQuestConfig.ENEMY_HEALTH_PASSIVE_CLEAVER * victim.getMaxHealth()) {
+                    damageOriginal = damageOriginal + damageOriginal * (float) KnightQuestConfig.EXTRA_DAMAGE_PASSIVE_CLEAVER;
                 }
             }
 

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:desert",
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "#minecraft:is_jungle"
+  ]
+}

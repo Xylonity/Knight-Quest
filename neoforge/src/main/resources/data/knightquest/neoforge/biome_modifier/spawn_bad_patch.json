@@ -1,9 +1,6 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": [
-    "minecraft:jungle",
-    "minecraft:nether_wastes"
-  ],
+  "biomes": "#knightquest:spawns/bad_patch",
   "spawners": {
     "type": "knightquest:bad_patch",
     "weight": 5,

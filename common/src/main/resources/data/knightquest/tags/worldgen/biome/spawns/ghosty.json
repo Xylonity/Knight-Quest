@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:forest",
+    "minecraft:dark_forest",
+    "#minecraft:is_taiga",
+    "minecraft:lush_caves",
+    "#minecraft:is_badlands"
+  ]
+}

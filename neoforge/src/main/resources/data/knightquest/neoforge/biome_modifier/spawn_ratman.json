@@ -1,11 +1,6 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": [
-    "minecraft:desert",
-    "minecraft:dripstone_caves",
-    "minecraft:lush_caves",
-    "minecraft:jungle"
-  ],
+  "biomes": "#knightquest:spawns/ratman",
   "spawners": {
     "type": "knightquest:ratman",
     "weight": 25,

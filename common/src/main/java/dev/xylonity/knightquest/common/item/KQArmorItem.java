@@ -1,7 +1,7 @@
 package dev.xylonity.knightquest.common.item;
 
 import dev.xylonity.knightquest.common.material.KQArmorMaterials;
-import dev.xylonity.knightquest.config.values.KQConfigValues;
+import dev.xylonity.knightquest.config.KnightQuestConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BooleanSupplier;
 
 public class KQArmorItem extends ArmorItem {
 
@@ -50,53 +51,53 @@ public class KQArmorItem extends ArmorItem {
      */
 
     public enum ArmorSet {
-        DEEPSLATE(KQConfigValues.DEEPSLATESET.get()),
-        EVOKER(KQConfigValues.EVOKERSET.get()),
-        SQUIRE(KQConfigValues.SQUIRESET.get()),
-        BLAZE(KQConfigValues.BLAZESET.get()),
-        DRAGON(KQConfigValues.DRAGONSET.get()),
-        BAMBOO_GREEN(KQConfigValues.BAMBOOSET_GREEN.get()),
-        SHINOBI(KQConfigValues.SHINOBI.get()),
-        BAMBOO(KQConfigValues.BAMBOOSET.get()),
-        PATH(KQConfigValues.PATHSET.get()),
-        BOW(KQConfigValues.BOWSET.get()),
-        BAT(KQConfigValues.BATSET.get()),
-        SHIELD(KQConfigValues.SHIELDSET.get()),
-        PHANTOM(KQConfigValues.PHANTOMSET.get()),
-        HORN(KQConfigValues.HORNSET.get()),
-        SEA(KQConfigValues.SEASET.get()),
-        PIRATE(KQConfigValues.PIRATESET.get()),
-        SPIDER(KQConfigValues.SPIDERSET.get()),
-        NETHER(KQConfigValues.NETHERSET.get()),
-        SKULK(KQConfigValues.SKULK.get()),
-        STRAWHAT(KQConfigValues.STRAWHATSET.get()),
-        ENDERMAN(KQConfigValues.ENDERMANSET.get()),
-        VETERAN(KQConfigValues.VETERANSET.get()),
-        FORZE(KQConfigValues.FORZESET.get()),
-        CREEPER(KQConfigValues.CREEPERSET.get()),
-        POLAR(KQConfigValues.POLAR.get()),
-        SILVER(KQConfigValues.SILVERSET.get()),
-        HOLLOW(KQConfigValues.HOLLOWSET.get()),
-        WITHER(KQConfigValues.WITHERSET.get()),
-        APPLE(KQConfigValues.APPLE_SET.get()),
-        CONQUISTADOR(KQConfigValues.CONQUISTADORSET.get()),
-        WITCH(KQConfigValues.WITCH.get()),
-        TENGU(KQConfigValues.TENGU_HELMET.get()),
-        HUSK(KQConfigValues.HUSKSET.get()),
-        BAMBOO_BLUE(KQConfigValues.BAMBOOSET_BLUE.get()),
-        WARLORD(KQConfigValues.WARLORDSET.get()),
-        ZOMBIE(KQConfigValues.ZOMBIESET.get()),
-        SILVERFISH(KQConfigValues.SILVERFISHSET.get()),
-        SKELETON(KQConfigValues.SKELETONSET.get());
+        DEEPSLATE(() -> KnightQuestConfig.DEEPSLATESET),
+        EVOKER(() -> KnightQuestConfig.EVOKERSET),
+        SQUIRE(() -> KnightQuestConfig.SQUIRESET),
+        BLAZE(() -> KnightQuestConfig.BLAZESET),
+        DRAGON(() -> KnightQuestConfig.DRAGONSET),
+        BAMBOO_GREEN(() -> KnightQuestConfig.BAMBOOSET_GREEN),
+        SHINOBI(() -> KnightQuestConfig.SHINOBI),
+        BAMBOO(() -> KnightQuestConfig.BAMBOOSET),
+        PATH(() -> KnightQuestConfig.PATHSET),
+        BOW(() -> KnightQuestConfig.BOWSET),
+        BAT(() -> KnightQuestConfig.BATSET),
+        SHIELD(() -> KnightQuestConfig.SHIELDSET),
+        PHANTOM(() -> KnightQuestConfig.PHANTOMSET),
+        HORN(() -> KnightQuestConfig.HORNSET),
+        SEA(() -> KnightQuestConfig.SEASET),
+        PIRATE(() -> KnightQuestConfig.PIRATESET),
+        SPIDER(() -> KnightQuestConfig.SPIDERSET),
+        NETHER(() -> KnightQuestConfig.NETHERSET),
+        SKULK(() -> KnightQuestConfig.SKULK),
+        STRAWHAT(() -> KnightQuestConfig.STRAWHATSET),
+        ENDERMAN(() -> KnightQuestConfig.ENDERMANSET),
+        VETERAN(() -> KnightQuestConfig.VETERANSET),
+        FORZE(() -> KnightQuestConfig.FORZESET),
+        CREEPER(() -> KnightQuestConfig.CREEPERSET),
+        POLAR(() -> KnightQuestConfig.POLAR),
+        SILVER(() -> KnightQuestConfig.SILVERSET),
+        HOLLOW(() -> KnightQuestConfig.HOLLOWSET),
+        WITHER(() -> KnightQuestConfig.WITHERSET),
+        APPLE(() -> KnightQuestConfig.APPLE_SET),
+        CONQUISTADOR(() -> KnightQuestConfig.CONQUISTADORSET),
+        WITCH(() -> KnightQuestConfig.WITCH),
+        TENGU(() -> KnightQuestConfig.TENGU_HELMET),
+        HUSK(() -> KnightQuestConfig.HUSKSET),
+        BAMBOO_BLUE(() -> KnightQuestConfig.BAMBOOSET_BLUE),
+        WARLORD(() -> KnightQuestConfig.WARLORDSET),
+        ZOMBIE(() -> KnightQuestConfig.ZOMBIESET),
+        SILVERFISH(() -> KnightQuestConfig.SILVERFISHSET),
+        SKELETON(() -> KnightQuestConfig.SKELETONSET);
 
-        private final Boolean configValue;
+        private final BooleanSupplier configValue;
 
-        ArmorSet(Boolean configValue) {
+        ArmorSet(BooleanSupplier configValue) {
             this.configValue = configValue;
         }
 
         public boolean isEnabled() {
-            return this.configValue;
+            return this.configValue.getAsBoolean();
         }
     }
 
@@ -118,27 +119,27 @@ public class KQArmorItem extends ArmorItem {
     public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag tooltipFlag) {
         if (hasTooltip && isArmorSetConfigEnabled(bonusTooltip))
             if (!Objects.equals(bonusTooltip, "chainmail") && !Objects.equals(bonusTooltip, "tengu")) {
-                if (KQConfigValues.REQUIRED_ARMOR_PIECES.get() < 4) {
+                if (KnightQuestConfig.REQUIRED_ARMOR_PIECES < 4) {
                     tooltipComponents.add(Component.translatable("tooltip.item.knightquest.set_bonus"));
                 } else {
                     tooltipComponents.add(Component.translatable("tooltip.item.knightquest.full_set_bonus"));
                 }
 
                 tooltipComponents.add(Component.translatable("tooltip.item.knightquest." + bonusTooltip + "_helmet.bonus",
-                        Component.literal("-" + (int) Math.floor(KQConfigValues.EVOKER_DARKNESS_CHANCE.get().floatValue() * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal("-" + (int) Math.floor(KQConfigValues.BLAZE_FIRE_CHANCE.get().floatValue() * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal("-" + ((int) Math.floor(KQConfigValues.DRAGONSET_DAMAGE_MULTIPLIER.get().floatValue() * 100 - 100)) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal(String.valueOf(KQConfigValues.SKULK_MAX_LIGHT_LEVEL.get())).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal("-" + (int) Math.floor(KQConfigValues.CHANCE_ENDERMANSET.get().floatValue() * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal(String.valueOf(KQConfigValues.TELEPORT_RADIUS_ENDERMANSET.get())).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal("-" + (int) Math.floor(KQConfigValues.FORZESET_DEFLECT_CHANCE.get().floatValue() * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal((100 - KQConfigValues.CREEPER_EXPLOSION_DAMAGE_MULTIPLIER.get() * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal("-" + (int) Math.floor(KQConfigValues.SILVERSET_BURN_CHANCE.get().floatValue() * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal((int) Math.floor(KQConfigValues.HOLLOWSET_HEALING_MULTIPLIER.get().floatValue() * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal("-" + (int) Math.floor(KQConfigValues.WITHERSET_WITHER_CHANCE.get().floatValue() * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal(String.valueOf(Math.floor(KQConfigValues.ZOMBIESET_HEALING_AMOUNT.get().floatValue()))).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal(String.valueOf(KQConfigValues.ZOMBIESET_HEALING_TICKS.get() / 20)).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
-                        Component.literal(String.valueOf(KQConfigValues.SILVERFISH_EFFECT_MAX_HEIGHT.get())).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY)
+                        Component.literal("-" + (int) Math.floor((float) KnightQuestConfig.EVOKER_DARKNESS_CHANCE * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal("-" + (int) Math.floor((float) KnightQuestConfig.BLAZE_FIRE_CHANCE * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal("-" + ((int) Math.floor((float) KnightQuestConfig.DRAGONSET_DAMAGE_MULTIPLIER * 100 - 100)) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal(String.valueOf(KnightQuestConfig.SKULK_MAX_LIGHT_LEVEL)).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal("-" + (int) Math.floor((float) KnightQuestConfig.CHANCE_ENDERMANSET * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal(String.valueOf(KnightQuestConfig.TELEPORT_RADIUS_ENDERMANSET)).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal("-" + (int) Math.floor((float) KnightQuestConfig.FORZESET_DEFLECT_CHANCE * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal((100 - KnightQuestConfig.CREEPER_EXPLOSION_DAMAGE_MULTIPLIER * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal("-" + (int) Math.floor((float) KnightQuestConfig.SILVERSET_BURN_CHANCE * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal((int) Math.floor((float) KnightQuestConfig.HOLLOWSET_HEALING_MULTIPLIER * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal("-" + (int) Math.floor((float) KnightQuestConfig.WITHERSET_WITHER_CHANCE * 100) + "%").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal(String.valueOf(Math.floor((float) KnightQuestConfig.ZOMBIESET_HEALING_AMOUNT))).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal(String.valueOf(KnightQuestConfig.ZOMBIESET_HEALING_TICKS / 20)).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY),
+                        Component.literal(String.valueOf(KnightQuestConfig.SILVERFISH_EFFECT_MAX_HEIGHT)).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY)
                 ));
             } else if (Objects.equals(bonusTooltip, "tengu")) {
                 tooltipComponents.add(Component.translatable("tooltip.item.knightquest.full_helmet_bonus"));
@@ -175,7 +176,7 @@ public class KQArmorItem extends ArmorItem {
 
             UUID playerUUID = player.getUUID();
 
-            if (KQConfigValues.PATHSET.get())
+            if (KnightQuestConfig.PATHSET)
                 if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.PATHSET) && level.isDay()) {
                     if (!Boolean.TRUE.equals(effectAppliedByArmorMap.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>()).getOrDefault(KQArmorMaterials.PATHSET, false))) {
                         player.addEffect(new MobEffectInstance(PATH_ARMOR));
@@ -188,7 +189,7 @@ public class KQArmorItem extends ArmorItem {
                     }
                 }
 
-            if (KQConfigValues.BOWSET.get())
+            if (KnightQuestConfig.BOWSET)
                 if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.BOWSET) && player.getMainHandItem().getItem() instanceof ProjectileWeaponItem) {
                     if (!Boolean.TRUE.equals(effectAppliedByArmorMap.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>()).getOrDefault(KQArmorMaterials.BOWSET, false))) {
                         player.addEffect(new MobEffectInstance(BOW_ARMOR));
@@ -201,7 +202,7 @@ public class KQArmorItem extends ArmorItem {
                     }
                 }
 
-            if (KQConfigValues.BATSET.get())
+            if (KnightQuestConfig.BATSET)
                 if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.BATSET) && level.isNight()) {
                     if (!Boolean.TRUE.equals(effectAppliedByArmorMap.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>()).getOrDefault(KQArmorMaterials.BATSET, false))) {
                         player.addEffect(new MobEffectInstance(BAT_ARMOR));
@@ -214,7 +215,7 @@ public class KQArmorItem extends ArmorItem {
                     }
                 }
 
-            if (KQConfigValues.SHIELDSET.get())
+            if (KnightQuestConfig.SHIELDSET)
                 if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.SHIELDSET)) {
                     if (!Boolean.TRUE.equals(effectAppliedByArmorMap.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>()).getOrDefault(KQArmorMaterials.SHIELDSET, false))) {
                         player.addEffect(new MobEffectInstance(SHIELD_ARMOR));
@@ -227,7 +228,7 @@ public class KQArmorItem extends ArmorItem {
                     }
                 }
 
-            if (KQConfigValues.PHANTOMSET.get())
+            if (KnightQuestConfig.PHANTOMSET)
                 if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.PHANTOMSET) && level.isNight()) {
                     if (!Boolean.TRUE.equals(effectAppliedByArmorMap.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>()).getOrDefault(KQArmorMaterials.PHANTOMSET, false))) {
                         player.addEffect(new MobEffectInstance(PHANTOM_ARMOR));
@@ -240,7 +241,7 @@ public class KQArmorItem extends ArmorItem {
                     }
                 }
 
-            if (KQConfigValues.SEASET.get())
+            if (KnightQuestConfig.SEASET)
                 if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.SEASET) && player.isUnderWater()) {
                     if (!Boolean.TRUE.equals(effectAppliedByArmorMap.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>()).getOrDefault(KQArmorMaterials.SEASET, false))) {
                         player.addEffect(new MobEffectInstance(SEA_ARMOR));
@@ -253,7 +254,7 @@ public class KQArmorItem extends ArmorItem {
                     }
                 }
 
-            if (KQConfigValues.PIRATESET.get())
+            if (KnightQuestConfig.PIRATESET)
                 if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.PIRATESET)) {
                     if (!Boolean.TRUE.equals(effectAppliedByArmorMap.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>()).getOrDefault(KQArmorMaterials.PIRATESET, false))) {
                         player.addEffect(new MobEffectInstance(PIRATE_ARMOR));
@@ -266,7 +267,7 @@ public class KQArmorItem extends ArmorItem {
                     }
                 }
 
-            if (KQConfigValues.SPIDERSET.get())
+            if (KnightQuestConfig.SPIDERSET)
                 if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.SPIDERSET) && player.isShiftKeyDown()) {
                     if (!Boolean.TRUE.equals(effectAppliedByArmorMap.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>()).getOrDefault(KQArmorMaterials.SPIDERSET, false))) {
                         player.addEffect(new MobEffectInstance(SPIDER_ARMOR));
@@ -279,7 +280,7 @@ public class KQArmorItem extends ArmorItem {
                     }
                 }
 
-            if (KQConfigValues.NETHERSET.get())
+            if (KnightQuestConfig.NETHERSET)
                 if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.NETHERSET)) {
                     if (!Boolean.TRUE.equals(effectAppliedByArmorMap.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>()).getOrDefault(KQArmorMaterials.NETHERSET, false))) {
                         player.addEffect(new MobEffectInstance(NETHER_ARMOR));
@@ -292,8 +293,8 @@ public class KQArmorItem extends ArmorItem {
                     }
                 }
 
-            if (KQConfigValues.SKULK.get())
-                if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.SKULK) && player.level().getMaxLocalRawBrightness(player.blockPosition()) <= KQConfigValues.SKULK_MAX_LIGHT_LEVEL.get()) {
+            if (KnightQuestConfig.SKULK)
+                if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.SKULK) && player.level().getMaxLocalRawBrightness(player.blockPosition()) <= KnightQuestConfig.SKULK_MAX_LIGHT_LEVEL) {
                     if (!Boolean.TRUE.equals(effectAppliedByArmorMap.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>()).getOrDefault(KQArmorMaterials.SKULK, false))) {
                         player.addEffect(new MobEffectInstance(SKULK_ARMOR));
                         effectAppliedByArmorMap.get(playerUUID).put(KQArmorMaterials.SKULK, true);
@@ -305,7 +306,7 @@ public class KQArmorItem extends ArmorItem {
                     }
                 }
 
-            if (KQConfigValues.STRAWHATSET.get())
+            if (KnightQuestConfig.STRAWHATSET)
                 if (KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.STRAWHATSET) && player.isUnderWater()) {
                     if (!Boolean.TRUE.equals(effectAppliedByArmorMap.computeIfAbsent(playerUUID, k -> new ConcurrentHashMap<>()).getOrDefault(KQArmorMaterials.STRAWHATSET, false))) {
                         player.addEffect(new MobEffectInstance(STRAWHAT_ARMOR));
@@ -324,14 +325,14 @@ public class KQArmorItem extends ArmorItem {
     }
 
     public static void applyHornSetBonus(Player player, DamageSource source) {
-        if (KQConfigValues.HORNSET.get() && source.getEntity() instanceof Enemy && KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.HORNSET)) {
+        if (KnightQuestConfig.HORNSET && source.getEntity() instanceof Enemy && KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.HORNSET)) {
             player.addEffect(new MobEffectInstance(HORN_ARMOR));
         }
 
     }
 
     public static void applyBambooSetBonus(ServerPlayer player, DamageSource source, float amount) {
-        if (!KQConfigValues.BAMBOOSET.get() || !source.is(DamageTypes.FALL) || !KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.BAMBOOSET)) {
+        if (!KnightQuestConfig.BAMBOOSET || !source.is(DamageTypes.FALL) || !KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.BAMBOOSET)) {
             return;
         }
 
@@ -350,7 +351,7 @@ public class KQArmorItem extends ArmorItem {
 
         }
 
-        boolean pushPlayers = KQConfigValues.ENABLE_BAMBOOSET_PUSH_PLAYERS.get();
+        boolean pushPlayers = KnightQuestConfig.ENABLE_BAMBOOSET_PUSH_PLAYERS;
 
         for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(3.5),
                 e -> e != player && e.isPushable() && (pushPlayers || !(e instanceof Player)))) {
@@ -362,7 +363,7 @@ public class KQArmorItem extends ArmorItem {
     }
 
     public static void applyAppleSetBonus(Player player, ItemStack eaten) {
-        if (player.level().isClientSide() || !KQConfigValues.APPLE_SET.get() || !eaten.is(Items.GOLDEN_APPLE) || !KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.APPLE_SET)) {
+        if (player.level().isClientSide() || !KnightQuestConfig.APPLE_SET || !eaten.is(Items.GOLDEN_APPLE) || !KQFullSetChecker.hasFullSetOn(player, KQArmorMaterials.APPLE_SET)) {
             return;
         }
 

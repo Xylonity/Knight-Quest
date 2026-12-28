@@ -248,11 +248,11 @@ public class KnightQuestItems {
     }
 
     private static <T extends Item> Supplier<T> registerSwordItem(String id, KQItemMaterials itemMaterial, boolean containsTooltip) {
-        return KnightQuestCommon.COMMON_PLATFORM.registerSwordItem(id, itemMaterial, (float) -1.0, containsTooltip);
+        return KnightQuestCommon.COMMON_PLATFORM.registerSwordItem(id, itemMaterial, (float) -2.4, containsTooltip);
     }
 
     private static <T extends Item> Supplier<T> registerAxeItem(String id, KQItemMaterials itemMaterial) {
-        return KnightQuestCommon.COMMON_PLATFORM.registerAxeItem(id, itemMaterial, (float) 4, (float) -2.0);
+        return KnightQuestCommon.COMMON_PLATFORM.registerAxeItem(id, itemMaterial, (float) 4, (float) -3.0);
     }
 
     private static <T extends Item> Supplier<T> registerArmorItem(String id, KQArmorMaterials armorMaterial, ArmorItem.Type armorType, boolean containsTooltip) {
